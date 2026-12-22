@@ -1,0 +1,26 @@
+# MG Studio
+
+> MG Studio designs and builds polished, responsive websites for businesses, startups and entrepreneurs across India.
+
+MG Studio provides business websites, responsive design, landing pages and website refreshes. The studio emphasizes clear first impressions, practical user journeys and a responsive experience across mobile, tablet and desktop.
+
+## Key pages
+
+- [Homepage](https://mgstudio.digital/): services, selected concepts, process, starting prices and project brief
+- [About](https://mgstudio.digital/about.html): studio background and working approach
+- [Contact](https://mgstudio.digital/contact.html): email, Instagram and project enquiry information
+- [Terms](https://mgstudio.digital/terms.html): indicative pricing, project scope and delivery terms
+- [Markdown homepage](https://mgstudio.digital/index.md): concise machine-readable site summary
+
+## Starting prices
+
+- Launch: ₹4,999 starting
+- Grow: ₹9,999 starting
+- Signature: custom quote
+
+Prices are indicative. Domain, hosting, premium tools, copywriting and maintenance are quoted separately where required.
+
+## Contact
+
+- Email: madhur0723@gmail.com
+- Instagram: https://www.instagram.com/mgstudio.digital/

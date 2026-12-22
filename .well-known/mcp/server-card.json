@@ -1,0 +1,61 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server-card/draft.json",
+  "serverInfo": {
+    "name": "mg-studio",
+    "version": "1.0.0",
+    "title": "MG Studio",
+    "description": "Machine-readable information about MG Studio's web design and development services.",
+    "homepage": "https://mgstudio.digital/",
+    "documentation": "https://mgstudio.digital/llms.txt",
+    "vendor": {
+      "name": "MG Studio",
+      "url": "https://mgstudio.digital/"
+    }
+  },
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://mgstudio.digital/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_mg_studio_info",
+      "description": "Get MG Studio's identity, location and contact details."
+    },
+    {
+      "name": "get_mg_studio_services",
+      "description": "Get MG Studio's web design and development services."
+    },
+    {
+      "name": "get_mg_studio_pricing",
+      "description": "Get indicative starting prices and pricing notes."
+    },
+    {
+      "name": "get_mg_studio_contact",
+      "description": "Get MG Studio's email and Instagram profile."
+    }
+  ],
+  "resources": [
+    {
+      "name": "site-index",
+      "uri": "https://mgstudio.digital/llms.txt",
+      "mimeType": "text/plain",
+      "description": "MG Studio's concise agent-readable site index."
+    },
+    {
+      "name": "markdown-homepage",
+      "uri": "https://mgstudio.digital/index.md",
+      "mimeType": "text/markdown",
+      "description": "Machine-readable summary of MG Studio."
+    }
+  ],
+  "links": {
+    "homepage": "https://mgstudio.digital/",
+    "terms-of-service": "https://mgstudio.digital/terms.html",
+    "privacy-policy": "https://mgstudio.digital/terms.html"
+  }
+}

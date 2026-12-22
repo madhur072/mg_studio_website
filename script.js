@@ -1,6 +1,6 @@
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
-menuButton.addEventListener("click", () => {
+menuButton?.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
@@ -35,7 +35,8 @@ if ('IntersectionObserver' in window) {
   observedSections.forEach(section => navObserver.observe(section));
 }
 
-document.getElementById("year").textContent = new Date().getFullYear();
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
 
 // Optional contact helpers and concept previews.
 const copyEmail = document.querySelector(".copy-email");
@@ -228,7 +229,7 @@ document.querySelector(".email-fallback")?.addEventListener("click", () => {
   window.location.href = `mailto:madhur0723@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
-document.getElementById("contactForm").addEventListener("submit", event => {
+contactForm?.addEventListener("submit", event => {
   event.preventDefault();
   // Replace this with MG Studio's WhatsApp number, including country code, digits only.
   const whatsappNumber = "91XXXXXXXXXX";
@@ -248,6 +249,39 @@ document.getElementById("contactForm").addEventListener("submit", event => {
   ].join("\n");
   window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
+
+if (navigator.modelContext?.registerTool) {
+  navigator.modelContext.registerTool({
+    name: "get_mg_studio_services",
+    description: "Get MG Studio's web design and development services, starting prices and delivery options.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+      additionalProperties: false
+    },
+    execute: async () => ({
+      content: [{
+        type: "text",
+        text: JSON.stringify({
+          studio: "MG Studio",
+          location: "India",
+          services: [
+            "Business websites",
+            "Responsive design",
+            "Landing pages",
+            "Website refreshes"
+          ],
+          startingPrices: {
+            launch: "₹4,999",
+            grow: "₹9,999",
+            custom: "Contact MG Studio"
+          },
+          contact: "madhur0723@gmail.com"
+        })
+      }]
+    })
+  });
+}
 
 
 // Animate the process steps and timeline as the section enters the viewport.

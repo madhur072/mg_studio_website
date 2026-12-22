@@ -6,6 +6,10 @@ A responsive, one-page agency website built with HTML, CSS and vanilla JavaScrip
 - `index.html` — page structure and content
 - `style.css` — responsive black-and-white visual design
 - `script.js` — mobile navigation and WhatsApp enquiry form
+- `about.html`, `contact.html`, `terms.html` — linked business and legal pages
+- `robots.txt`, `sitemap.xml`, `llms.txt`, `index.md` — agent discovery files
+- `.well-known/mcp/server-card.json` — SEP-1649 MCP server card
+- `netlify.toml`, `netlify/` — markdown negotiation and MCP endpoint configuration
 
 ## Enquiries and publishing
 
@@ -24,4 +28,5 @@ Before publishing, set a canonical URL and matching `og:url` in `index.html`, co
 Open `index.html` in a browser. No build tools are required.
 
 ## Hosting
-Upload the three website files to a static hosting provider or your domain's web hosting. Connect your domain through that provider's DNS instructions.
+
+The site is configured for Netlify. The repository root is the publish directory, and `netlify.toml` configures the `/mcp` function endpoint and Accept-based Markdown negotiation. Connect the repository to Netlify and assign `mgstudio.digital` as the primary domain.
