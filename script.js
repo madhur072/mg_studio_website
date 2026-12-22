@@ -1,5 +1,26 @@
 const menuButton = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
+
+// WhatsApp configuration: replace the placeholder with the full international number,
+// country code first, digits only (for example: "919876543210").
+const WHATSAPP_NUMBER = "9699057978";
+
+const isValidWhatsAppNumber = number => /^\d{8,15}$/.test(number);
+
+const buildWhatsAppUrl = (number, data) => {
+  const message = [
+    "Hello MG Studio! I'd like to discuss a website project.",
+    `Name: ${data.get("name") || "Not provided"}`,
+    `Business: ${data.get("business") || "Not provided"}`,
+    `Project: ${data.get("project") || "Not provided"}`,
+    `Budget: ${data.get("budget") || "Not specified"}`,
+    `Timeline: ${data.get("timeline") || "Not specified"}`,
+    `Details: ${data.get("message") || "Not provided"}`
+  ].join("\n");
+
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+};
+
 menuButton?.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuButton.setAttribute("aria-expanded", String(open));
@@ -231,23 +252,16 @@ document.querySelector(".email-fallback")?.addEventListener("click", () => {
 
 contactForm?.addEventListener("submit", event => {
   event.preventDefault();
-  // Replace this with MG Studio's WhatsApp number, including country code, digits only.
-  const whatsappNumber = "91XXXXXXXXXX";
-  if (whatsappNumber.includes("X")) {
-    alert("Please add your WhatsApp number in script.js before publishing this website.");
+  const whatsappNumber = WHATSAPP_NUMBER.trim();
+  if (!isValidWhatsAppNumber(whatsappNumber)) {
+    const formNote = document.querySelector(".form-note");
+    if (formNote) {
+      formNote.textContent = "WhatsApp is not configured yet. Replace the 91XXXXXXXXXX placeholder in script.js with your full international WhatsApp number (country code and digits only).";
+    }
     return;
   }
   const data = new FormData(event.currentTarget);
-  const message = [
-    "Hello MG Studio! I'd like to discuss a website project.",
-    `Name: ${data.get("name")}`,
-    `Business: ${data.get("business") || "Not provided"}`,
-    `Project: ${data.get("project")}`,
-    `Budget: ${data.get("budget") || "Not specified"}`,
-    `Timeline: ${data.get("timeline") || "Not specified"}`,
-    `Details: ${data.get("message") || "Not provided"}`
-  ].join("\n");
-  window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  window.open(buildWhatsAppUrl(whatsappNumber, data), "_blank", "noopener,noreferrer");
 });
 
 if (typeof navigator.modelContext?.registerTool === "function") {

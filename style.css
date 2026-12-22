@@ -1423,7 +1423,6 @@ body {
   border-top: 1px solid var(--hairline);
 }
 
-.footer p,
 .footer > span {
   color: var(--muted);
 }
@@ -1441,6 +1440,7 @@ body {
   .footer {
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
+    gap: 16px;
   }
 }
 
