@@ -3,23 +3,22 @@ const nav = document.querySelector(".nav");
 
 // WhatsApp configuration: replace the placeholder with the full international number,
 // country code first, digits only (for example: "919876543210").
-const WHATSAPP_NUMBER = "9699057978";
+const WHATSAPP_NUMBER = "919699057978";
 
 const isValidWhatsAppNumber = number => /^\d{8,15}$/.test(number);
 
-const buildWhatsAppUrl = (number, data) => {
-  const message = [
+const buildEnquiryMessage = data => [
     "Hello MG Studio! I'd like to discuss a website project.",
     `Name: ${data.get("name") || "Not provided"}`,
     `Business: ${data.get("business") || "Not provided"}`,
-    `Project: ${data.get("project") || "Not provided"}`,
+    `Service: ${data.get("project") || "Not provided"}`,
     `Budget: ${data.get("budget") || "Not specified"}`,
     `Timeline: ${data.get("timeline") || "Not specified"}`,
     `Details: ${data.get("message") || "Not provided"}`
   ].join("\n");
 
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-};
+const buildWhatsAppUrl = (number, data) =>
+  `https://wa.me/${number}?text=${encodeURIComponent(buildEnquiryMessage(data))}`;
 
 menuButton?.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
@@ -61,7 +60,9 @@ if (year) year.textContent = new Date().getFullYear();
 
 // Optional contact helpers and concept previews.
 const copyEmail = document.querySelector(".copy-email");
+let copyResetTimer;
 copyEmail?.addEventListener("click", async () => {
+  window.clearTimeout(copyResetTimer);
   try {
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText("madhur0723@gmail.com");
@@ -76,12 +77,16 @@ copyEmail?.addEventListener("click", async () => {
       temporaryInput.remove();
       if (!copied) throw new Error("Clipboard copy failed");
     }
-    copyEmail.textContent = "Copied";
+    copyEmail.innerHTML = '<span class="copy-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="#10B981"/><path d="M4.8 8.2l2.1 2.1 4.5-5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Copied!</span>';
     copyEmail.classList.add("is-copied");
   } catch {
-    copyEmail.textContent = "Could not copy";
+    copyEmail.innerHTML = '<span>Could not copy</span>';
     copyEmail.classList.remove("is-copied");
   }
+  copyResetTimer = window.setTimeout(() => {
+    copyEmail.innerHTML = '<span class="copy-icon" aria-hidden="true"><svg viewBox="0 0 16 16"><rect x="5" y="5" width="8" height="8" rx="2"/><path d="M3 10.5V4a2 2 0 0 1 2-2h6.5"/></svg></span><span>Copy email</span>';
+    copyEmail.classList.remove("is-copied");
+  }, 2000);
 });
 
 document.querySelector(".refresh-toggle")?.addEventListener("click", event => {
@@ -196,6 +201,7 @@ servicePills.forEach(pill => {
     pill.setAttribute("aria-pressed", "true");
     if (projectValue) projectValue.value = pill.querySelector(".pill-label")?.textContent.trim() || pill.textContent.trim();
     placePillHighlight();
+    updateBriefMeter();
   });
 });
 placePillHighlight();
@@ -204,8 +210,13 @@ else window.addEventListener("resize", placePillHighlight);
 
 const briefCount = document.getElementById("briefCount");
 const briefProgress = document.getElementById("briefProgress");
+const briefHelper = document.getElementById("briefHelper");
 const characterCount = document.getElementById("messageCount");
 const messageField = document.querySelector('#contactForm textarea[name="message"]');
+const previewToggle = document.querySelector(".preview-toggle");
+const previewPanel = document.getElementById("messagePreview");
+const previewText = document.getElementById("messagePreviewText");
+const submitButton = document.querySelector(".submit-button");
 const updateBriefMeter = () => {
   const form = document.getElementById("contactForm");
   if (!form || !briefProgress || !briefCount) return;
@@ -220,9 +231,12 @@ const updateBriefMeter = () => {
   briefCount.textContent = String(total);
   briefProgress.setAttribute("aria-valuenow", String(total));
   briefProgress.style.setProperty("--brief-progress", `${(total / 4) * 100}%`);
+  if (briefHelper) briefHelper.textContent = total === 4 ? "Brief ready to send" : "Brief completion";
+  submitButton?.classList.toggle("is-ready", total === 4);
   Object.entries(complete).forEach(([key, filled]) => {
     document.querySelector(`[data-brief-check="${key}"]`)?.classList.toggle("is-complete", filled);
   });
+  if (previewText) previewText.textContent = buildEnquiryMessage(data);
 };
 document.querySelectorAll('#contactForm input[name="name"], #contactForm input[name="business"], #contactForm select').forEach(field => {
   field.addEventListener("input", updateBriefMeter);
@@ -231,6 +245,14 @@ document.querySelectorAll('#contactForm input[name="name"], #contactForm input[n
 messageField?.addEventListener("input", () => {
   if (characterCount) characterCount.textContent = `${[...messageField.value].length} characters`;
   updateBriefMeter();
+});
+
+previewToggle?.addEventListener("click", () => {
+  const open = previewToggle.getAttribute("aria-expanded") !== "true";
+  previewToggle.setAttribute("aria-expanded", String(open));
+  previewToggle.lastElementChild.textContent = open ? "↑" : "↓";
+  previewPanel?.classList.toggle("is-open", open);
+  previewPanel?.setAttribute("aria-hidden", String(!open));
 });
 updateBriefMeter();
 
@@ -261,7 +283,7 @@ contactForm?.addEventListener("submit", event => {
     return;
   }
   const data = new FormData(event.currentTarget);
-  window.open(buildWhatsAppUrl(whatsappNumber, data), "_blank", "noopener,noreferrer");
+  window.location.href = buildWhatsAppUrl(whatsappNumber, data);
 });
 
 if (typeof navigator.modelContext?.registerTool === "function") {

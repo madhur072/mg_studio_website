@@ -43,9 +43,17 @@
 
 .footer nav {
   display: flex;
-  gap: 18px;
+  gap: 24px;
   font-size: 11px;
   color: #aaa;
+}
+
+.footer nav a {
+  transition: color 180ms ease;
+}
+
+.footer nav a:hover {
+  color: #fff;
 }
 
 @media (max-width: 650px) {
