@@ -250,7 +250,7 @@ contactForm?.addEventListener("submit", event => {
   window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
 });
 
-if (navigator.modelContext?.registerTool) {
+if (typeof navigator.modelContext?.registerTool === "function") {
   navigator.modelContext.registerTool({
     name: "get_mg_studio_services",
     description: "Get MG Studio's web design and development services, starting prices and delivery options.",
