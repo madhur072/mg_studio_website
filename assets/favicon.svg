@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>MG Studio</title>
+  <circle cx="32" cy="32" r="31" fill="#08090b"/>
+  <circle cx="32" cy="32" r="29" fill="none" stroke="#aaa" stroke-width="1.5"/>
+  <path d="M14.5 42V21h5.8l8.2 10.7L36.7 21h5.8v21h-5.7V30l-8.3 10.7L20.2 30v12z" fill="#f5f5f2"/>
+  <path d="M47.4 31.5c0-6.8 3.3-11.2 9.1-11.2 3.4 0 5.9 1.4 7.4 3.8l-4.1 3c-.8-1.2-1.8-1.8-3.3-1.8-2.7 0-4.2 2.2-4.2 6.2s1.5 6.3 4.5 6.3c1.1 0 2-.2 2.8-.7v-2.7h-3.5v-4.2h8.5v9.2c-1.9 1.6-4.7 2.5-7.9 2.5-6.1 0-9.3-4.3-9.3-10.4z" fill="#f5f5f2" transform="translate(-12 0) scale(.82 1)"/>
+</svg>

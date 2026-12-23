@@ -1039,7 +1039,7 @@ body { min-width: 320px; background-color: var(--surface); }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.12),0 8px 20px rgba(16,185,129,.16);
 }
 .desk-email .email-icon svg {
-  width: 21px; height: 21px; fill: none; stroke: #fff; stroke-width: 1.65;
+  display: block; width: 21px; height: 21px; fill: none; stroke: #fff; stroke-width: 1.65;
   stroke-linecap: round; stroke-linejoin: round;
 }
 .email-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
@@ -1085,11 +1085,14 @@ body { min-width: 320px; background-color: var(--surface); }
   box-shadow: inset 0 0 0 1px rgba(255,255,255,.16),0 8px 20px rgba(225,48,108,.18);
 }
 .instagram-icon svg {
+  display: block;
   width: 22px;
   height: 22px;
   fill: none;
   stroke: #fff;
   stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 .instagram-icon svg circle:last-child {
   fill: #fff;
@@ -1216,6 +1219,10 @@ body { min-width: 320px; background-color: var(--surface); }
 .brief-canvas .whatsapp-icon { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.25); }
 .brief-canvas .whatsapp-icon svg { width: 18px; height: 18px; fill: #25D366; }
 .brief-canvas .email-icon { background: rgba(229,213,181,.12); border: 1px solid rgba(229,213,181,.22); font-size: 16px; }
+.brief-canvas .email-icon svg {
+  display: block; width: 20px; height: 20px; fill: none; stroke: #f0e7d2;
+  stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round;
+}
 .brief-canvas .action-copy { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .brief-canvas .action-copy strong { font-size: 11px; line-height: 1.2; }
 .brief-canvas .action-copy small { color: rgba(255,255,255,.72); font-size: 8px; font-weight: 500; line-height: 1.35; }

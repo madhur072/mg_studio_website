@@ -27,6 +27,8 @@ Before publishing, set a canonical URL and matching `og:url` in `index.html`, co
 ## Preview
 Open `index.html` in a browser. No build tools are required.
 
-## Hosting
+## Hostinger hosting
 
-The site is configured for Netlify. The repository root is the publish directory, and `netlify.toml` configures the `/mcp` function endpoint and Accept-based Markdown negotiation. Connect the repository to Netlify and assign `mgstudio.digital` as the primary domain.
+Upload the contents of `hostinger-deploy.zip` to the website's `public_html` directory in Hostinger's File Manager. Keep the files at the root of `public_html` so `index.html`, `about.html`, `contact.html`, `terms.html`, `assets/` and `.htaccess` are served from the domain root.
+
+The package contains the static website only. Netlify-specific files are intentionally excluded because Hostinger serves the HTML, CSS, JavaScript and static assets directly.
